@@ -1,0 +1,1601 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VLCP – Virtual Learning & Community Platform</title>
+
+    <!-- 1. Google Fonts Imports (for all 4 combinations) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@400;600;700&family=Noto+Sans:wght@400;600;700&family=Open+Sans:wght@400;600;700&family=Outfit:wght@400;600;700&family=Playfair+Display:wght@700;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- 2. EMBEDDED CSS STYLES -->
+    <style>
+        /* Core Brand Colors (Updated based on VLCP Logo) */
+        :root {
+            --vlcp-blue-dark: #1A3A70;      /* Deep Blue from logo */
+            --vlcp-gold: #D4AF37;         /* Gold/Yellow from logo */
+            --vlcp-blue-light: #2A5288;   /* Slightly lighter blue for accents/hover */
+            --vlcp-white: #FFFFFF;
+            --vlcp-off-white: #F0F2F5;
+
+            /* Re-mapping existing variables to new VLCP palette */
+            --primary-color: var(--vlcp-blue-dark);
+            --secondary-color: var(--vlcp-gold);
+            --danger-color: #E8083E; /* Keep original for warnings */
+            --success-color: #02864A; /* Keep original for success */
+            --neutral-color: #1C1A27; /* Dark base, similar to previous ej-neutral */
+
+            /* Theme-specific variables */
+            --text-color: var(--vlcp-dark-text); /* Will be set by theme */
+            --background-color: var(--vlcp-background); /* Will be set by theme */
+            --card-background: var(--vlcp-card-bg); /* Will be set by theme */
+            --border-color: var(--vlcp-border); /* Will be set by theme */
+            --shadow-color: var(--vlcp-shadow); /* Will be set by theme */
+            --accent-glow: var(--vlcp-accent-glow); /* Will be set by theme */
+            --chatbot-bg: var(--vlcp-chatbot-bg); /* Will be set by theme */
+            --chatbot-border: var(--vlcp-chatbot-border); /* Will be set by theme */
+            --chatbot-message-user: var(--vlcp-message-user); /* Will be set by theme */
+            --chatbot-message-bot: var(--vlcp-message-bot); /* Will be set by theme */
+            --chatbot-message-bot-text: var(--vlcp-message-bot-text); /* Will be set by theme */
+
+            /* --- FONT COMBINATION DEFAULTS (CHANGE BELOW TO SWITCH) --- */
+            --font-heading-primary: 'Poppins', sans-serif;
+            --font-heading-secondary: 'Lato', sans-serif;
+            --font-body: 'Lato', sans-serif;
+        }
+
+        /* --- FONT COMBINATION OPTIONS --- */
+        /* To switch, replace the --font-heading-primary, --font-heading-secondary, --font-body
+           variables in the :root section above with one of these sets. */
+
+        /* Combination 1: Modern & Energetic (Default) */
+        /*
+        --font-heading-primary: 'Poppins', sans-serif;
+        --font-heading-secondary: 'Lato', sans-serif;
+        --font-body: 'Lato', sans-serif;
+        */
+
+        /* Combination 2: Elegant & Authoritative */
+        /*
+        --font-heading-primary: 'Playfair Display', serif;
+        --font-heading-secondary: 'Montserrat', sans-serif;
+        --font-body: 'Open Sans', sans-serif;
+        */
+
+        /* Combination 3: Warm & Approachable */
+        /*
+        --font-heading-primary: 'Montserrat', sans-serif;
+        --font-heading-secondary: 'Open Sans', sans-serif;
+        --font-body: 'Noto Sans', sans-serif;
+        */
+
+        /* Combination 4: Tech-Inspired & Clean */
+        /*
+        --font-heading-primary: 'Outfit', sans-serif;
+        --font-heading-secondary: 'Poppins', sans-serif;
+        --font-body: 'Open Sans', sans-serif;
+        */
+
+        /* Basic Reset & Box Sizing */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Base Styles */
+        body {
+            font-family: var(--font-body); /* Apply body font */
+            transition: background-color 0.8s ease, color 0.8s ease;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--background-color); /* Apply here */
+            color: var(--text-color); /* Apply here */
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading-primary); /* Apply primary heading font */
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 0.8em;
+        }
+
+        .app-header h1, .page-section h2 { /* Specific adjustments for main titles */
+            font-family: var(--font-heading-primary);
+            font-weight: 700;
+        }
+        .main-nav button, .theme-toggle { /* Navigation and buttons often use a secondary heading font or body font */
+            font-family: var(--font-heading-secondary);
+        }
+        .hero-section p, .page-section p, .page-section ul li, .chatbot-message { /* Body text */
+            font-family: var(--font-body);
+        }
+
+        #root {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Theme Definitions */
+        body.light-theme {
+            --vlcp-background: var(--vlcp-off-white);
+            --vlcp-dark-text: var(--primary-color);
+            --vlcp-card-bg: var(--vlcp-white);
+            --vlcp-border: #DDDDDD;
+            --vlcp-shadow: rgba(0, 0, 0, 0.08);
+            --vlcp-accent-glow: rgba(212, 175, 55, 0.25); /* Gold glow */
+            --vlcp-chatbot-bg: #f8f8f8;
+            --vlcp-chatbot-border: #e0e0e0;
+            --vlcp-message-user: #e6e6e6;
+            --vlcp-message-bot: var(--primary-color);
+            --vlcp-message-bot-text: var(--vlcp-white);
+        }
+
+        body.dark-theme {
+            --vlcp-background: var(--neutral-color); /* Dark neutral background */
+            --vlcp-dark-text: var(--vlcp-off-white);
+            --vlcp-card-bg: #2A273B; /* Slightly lighter than neutral for cards */
+            --vlcp-border: #3C384F;
+            --vlcp-shadow: rgba(0, 0, 0, 0.5);
+            --vlcp-accent-glow: rgba(212, 175, 55, 0.4); /* Gold glow */
+            --vlcp-chatbot-bg: #221F2F;
+            --vlcp-chatbot-border: #3A364C;
+            --vlcp-message-user: #3C384F;
+            --vlcp-message-bot: var(--primary-color);
+            --vlcp-message-bot-text: var(--vlcp-white);
+        }
+
+
+        /* Header & Navigation */
+        .app-header {
+            background-color: var(--card-background);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px var(--vlcp-shadow); /* Use new shadow variable */
+            z-index: 10;
+        }
+
+        .app-header .logo {
+            height: 50px; /* Adjust as needed */
+            cursor: pointer;
+            transition: transform 0.3s ease-out;
+        }
+        .app-header .logo:hover {
+            transform: scale(1.05) rotate(-3deg);
+        }
+        @media (max-width: 768px) {
+            .app-header .logo {
+                height: 40px;
+            }
+        }
+
+
+        .main-nav {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .main-nav button {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-weight: 600;
+            padding: 0.5rem 0;
+            position: relative;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav button:hover {
+            color: var(--secondary-color); /* Gold hover */
+        }
+
+        .main-nav button::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary-color); /* Gold underline */
+            transition: width 0.3s ease-in-out;
+        }
+
+        .main-nav button.active::after {
+            width: 100%;
+            background-color: var(--primary-color); /* Primary blue for active */
+        }
+
+        .theme-toggle {
+            background-color: var(--secondary-color);
+            color: var(--vlcp-white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-weight: 500;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--vlcp-blue-light); /* Lighter blue on hover */
+            transform: scale(1.05);
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex-grow: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            perspective: 1000px;
+        }
+
+        /* General Buttons */
+        button {
+            background-color: var(--primary-color);
+            color: var(--vlcp-white);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: var(--vlcp-blue-light); /* Lighter blue on hover */
+            filter: none; /* Remove previous filter */
+            transform: translateY(-2px);
+        }
+
+        /* 3D Card Styling */
+        .card-3d {
+            background-color: var(--card-background);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px var(--shadow-color);
+            border: 1px solid var(--border-color);
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            z-index: 5;
+        }
+
+        .card-3d:hover {
+            transform: rotateX(1deg) rotateY(-1deg) translateZ(10px);
+            box-shadow: 0 12px 25px var(--shadow-color);
+        }
+
+        .element-3d {
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        /* Animated Background Mesh (Enhanced) */
+        .animated-background-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.1;
+            filter: blur(1px);
+            background-size: 100px 100px;
+            /* Initial background setup - will be animated by GSAP */
+            background-image:
+                radial-gradient(circle at 10% 20%, var(--primary-color) 0%, rgba(255, 255, 255, 0) 10%),
+                radial-gradient(circle at 90% 80%, var(--secondary-color) 0%, rgba(255, 255, 255, 0) 10%),
+                linear-gradient(45deg, var(--background-color) 25%, transparent 25%) -50px -50px,
+                linear-gradient(-45deg, var(--background-color) 25%, transparent 25%) -50px -50px,
+                linear-gradient(45deg, transparent 75%, var(--background-color) 75%),
+                linear-gradient(-45deg, transparent 75%, var(--background-color) 75%);
+        }
+        body.dark-theme .animated-background-mesh {
+            opacity: 0.05;
+        }
+
+        /* Dynamic Network Particles (NEW) */
+        .network-particle {
+            position: fixed;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+
+        /* Home Page Specifics */
+        .hero-section {
+            text-align: center;
+        }
+
+        .hero-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .hero-section p {
+            font-size: 1.1rem;
+            color: var(--text-color); /* Updated to use text-color */
+            margin-bottom: 2rem;
+        }
+        .hero-section strong {
+            color: var(--secondary-color); /* Highlight strong text in gold */
+        }
+
+        /* Drag & Drop Zone (Visual interpretation of "Magic Pattern" D&D) */
+        .drop-zone {
+            border: 2px dashed var(--border-color);
+            border-radius: 15px;
+            padding: 50px;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: var(--background-color);
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .drop-zone.dragging {
+            border-color: var(--primary-color);
+            background-color: var(--accent-glow);
+            color: var(--primary-color);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .file-icon-simulated {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        /* File Chunk Simulation (for D&D animation) */
+        .file-chunk-simulated {
+            position: fixed;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            width: 10px;
+            height: 10px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        /* Generic Page Section */
+        .page-section {
+            padding: 2rem;
+            margin-bottom: 2rem;
+            background-color: var(--card-background);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px var(--shadow-color);
+            border: 1px solid var(--border-color);
+        }
+        .page-section h2, .page-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .page-section ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+        .page-section ul li {
+            background-color: var(--background-color);
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .page-section ul li::before {
+            content: '📚'; /* Book icon */
+            font-size: 1.2em;
+            color: var(--secondary-color);
+        }
+        .page-section p strong {
+            color: var(--secondary-color); /* Highlight strong text in gold */
+        }
+        .page-section em {
+            color: var(--primary-color); /* Highlight emphasized text in primary blue */
+        }
+
+
+        /* Form Styles (for Issuer/Verifier pages) */
+        .certificate-form, .certificate-verification-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: var(--background-color);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px var(--shadow-color);
+        }
+
+        .certificate-form .form-group, .certificate-verification-form .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .certificate-form label, .certificate-verification-form label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .certificate-form input, .certificate-verification-form input {
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--card-background);
+            color: var(--text-color);
+            font-size: 1em;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .certificate-form input:focus, .certificate-verification-form input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+            outline: none;
+        }
+
+        .certificate-form button, .certificate-verification-form button {
+            width: fit-content;
+            align-self: center;
+            padding: 0.8rem 2rem;
+            font-size: 1.1em;
+        }
+
+
+        /* Chatbot UI */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            background-color: var(--chatbot-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 100;
+            border: 1px solid var(--chatbot-border);
+            transform: scale(0.8) translateY(100%); /* Start small and off-screen */
+            opacity: 0;
+            transform-origin: bottom right;
+        }
+        .chatbot-container.open {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+        .chatbot-header {
+            background-color: var(--primary-color);
+            color: var(--vlcp-white);
+            padding: 1rem;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+        .chatbot-header button {
+            background: none;
+            border: none;
+            color: var(--vlcp-white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+        }
+        .chatbot-messages {
+            flex-grow: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .chatbot-message {
+            max-width: 80%;
+            padding: 0.7rem 1rem;
+            border-radius: 15px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+        .chatbot-message.user {
+            background-color: var(--chatbot-message-user);
+            color: var(--text-color);
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+        .chatbot-message.bot {
+            background-color: var(--chatbot-message-bot);
+            color: var(--chatbot-message-bot-text);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+        .chatbot-input-area {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid var(--chatbot-border);
+            gap: 0.5rem;
+        }
+        .chatbot-input-area input {
+            flex-grow: 1;
+            padding: 0.7rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--chatbot-border);
+            background-color: var(--background-color);
+            color: var(--text-color);
+            font-size: 1em;
+        }
+        .chatbot-input-area button {
+            border-radius: 20px;
+            padding: 0.7rem 1.2rem;
+            font-size: 0.9em;
+        }
+        .chatbot-toggle-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: var(--vlcp-white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 2em;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            z-index: 101;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        .chatbot-toggle-button:hover {
+            transform: scale(1.1);
+            background-color: var(--secondary-color);
+        }
+        .chatbot-toggle-button.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Footer */
+        .app-footer {
+            text-align: center;
+            padding: 1rem;
+            margin-top: auto;
+            background-color: var(--card-background);
+            border-top: 1px solid var(--border-color);
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            box-shadow: 0 -2px 10px var(--shadow-color);
+            z-index: 10;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .app-header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .main-nav {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+            .main-content {
+                padding: 1rem;
+            }
+            .hero-section h2 {
+                font-size: 2rem;
+            }
+            .drop-zone {
+                padding: 30px;
+                font-size: 1.2rem;
+            }
+            .chatbot-container {
+                width: 90%;
+                height: 80%;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, 50%) scale(0.8);
+                bottom: auto;
+                right: auto;
+            }
+            .chatbot-container.open {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            .chatbot-toggle-button {
+                bottom: 10px;
+                right: 10px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5em;
+            }
+        }
+    </style>
+
+    <!-- 3. CDN Imports for React, ReactDOM, Babel, GSAP, Ethers.js -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.ethers.io/lib/ethers-6.7.1.umd.min.js"></script>
+
+    <!-- Your brand song -->
+    <audio id="brandSong" src="audio/SoundHelix-Song-1.mp3" autoplay loop></audio>
+
+</head>
+<body>
+    <div id="root"></div>
+
+    <!-- 4. ALL APPLICATION JAVASCRIPT -->
+    <script type="text/babel">
+        // Ensure ethers is globally available from the CDN
+        const ethers = window.ethers;
+
+        // GSAP Plugin Registration
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 4.1. ThemeContext.js content
+        const ThemeContext = React.createContext(undefined);
+
+        const useTheme = () => {
+            const context = React.useContext(ThemeContext);
+            if (context === undefined) {
+                throw new Error('useTheme must be used within a ThemeProvider');
+            }
+            return context;
+        };
+
+        const ThemeProvider = ({ children }) => {
+            const [theme, setTheme] = React.useState(() => {
+                if (typeof window !== 'undefined') {
+                    return localStorage.getItem('ej-theme') || 'dark';
+                }
+                return 'dark';
+            });
+
+            React.useEffect(() => {
+                document.body.className = theme === 'dark' ? 'dark-theme' : 'light-theme';
+                localStorage.setItem('ej-theme', theme);
+            }, [theme]);
+
+            const toggleTheme = () => {
+                setTheme((prevTheme) => (prevTheme === 'dark' ? 'light' : 'dark'));
+            };
+
+            const value = { theme, toggleTheme };
+            return React.createElement(ThemeContext.Provider, { value }, children);
+        };
+
+        // 4.2. animations.js content
+        const runDragAndDropAnimation = (dropZoneRef, e, primaryColor, accentGlow, cardBackground, borderColor) => {
+            const tl = gsap.timeline();
+            tl.fromTo(dropZoneRef.current, { backgroundColor: cardBackground }, { backgroundColor: accentGlow, duration: 0.5 });
+            tl.fromTo(
+                `.file-icon-simulated`, { opacity: 0, y: -50, scale: 0.5 },
+                { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.7)' }
+            );
+            tl.to(
+                `.file-icon-simulated`, {
+                    filter: `drop-shadow(0 0 10px ${primaryColor})`, scale: 1.05, rotationZ: 5,
+                    repeat: 3, yoyo: true, duration: 0.2, ease: 'power1.inOut'
+                }, '+=0.2'
+            );
+            tl.to(
+                `.file-icon-simulated`, {
+                    opacity: 0, scale: 0.2, duration: 0.5, ease: 'power2.in',
+                    onComplete: () => {
+                        const numChunks = 5;
+                        for (let i = 0; i < numChunks; i++) {
+                            const chunk = document.createElement('div');
+                            chunk.className = 'file-chunk-simulated';
+                            gsap.set(chunk, {
+                                x: 0, y: 0, opacity: 1, scale: 1, position: 'fixed', borderRadius: '50%',
+                                backgroundColor: primaryColor, width: '10px', height: '10px', zIndex: 1000,
+                                left: e.clientX, top: e.clientY,
+                            });
+                            document.body.appendChild(chunk);
+                            gsap.to(chunk, {
+                                x: 'random(-200, 200)', y: 'random(-200, 200)', opacity: 0, scale: 0,
+                                duration: 1.5, ease: 'power3.out', onComplete: () => chunk.remove()
+                            });
+                        }
+                    }
+                }, '-=0.2'
+            );
+            tl.to({}, { duration: 0.1, onComplete: () => {
+                alert(`Simulated: File processing complete!`);
+                console.log(`Simulated: File processing complete!`);
+            }});
+        };
+
+        const animatePageSectionEntry = (selector, delay = 0) => {
+            gsap.fromTo(selector,
+                { opacity: 0, y: 50, scale: 0.9, rotationX: -10 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    rotationX: 0,
+                    duration: 1,
+                    ease: 'power3.out',
+                    delay: delay,
+                    stagger: 0.2,
+                    scrollTrigger: {
+                        trigger: selector,
+                        start: "top 80%",
+                        toggleActions: "play none none none",
+                    }
+                }
+            );
+        };
+
+        const animateListItemsEntry = (selector, delay = 0) => {
+            gsap.fromTo(selector,
+                { opacity: 0, x: -50 },
+                {
+                    opacity: 1,
+                    x: 0,
+                    duration: 0.5,
+                    stagger: 0.1,
+                    ease: 'power2.out',
+                    delay: delay,
+                    scrollTrigger: {
+                        trigger: selector,
+                        start: "top 90%",
+                        toggleActions: "play none none none",
+                    }
+                }
+            );
+        };
+
+        const animateHeroSection = (heroSelector, h2Selector, pSelector, dropZoneSelector) => {
+            const tl = gsap.timeline({ defaults: { ease: 'power3.out', opacity: 0 } });
+
+            tl.from(heroSelector, { scale: 0.8, duration: 1 })
+              .from(h2Selector, { y: 30, duration: 0.8 }, "-=0.5")
+              .from(pSelector, { y: 20, stagger: 0.2, duration: 0.7 }, "-=0.3")
+              .from(dropZoneSelector, { y: 20, duration: 0.7, scale: 0.9 }, "-=0.3");
+        };
+
+        const applyCardHoverEffect = (selector) => {
+            gsap.to(selector, {
+                scale: 1.02,
+                boxShadow: "0 10px 25px rgba(0,0,0,0.2), 0 0 15px var(--secondary-color)",
+                duration: 0.3,
+                ease: "power1.out",
+                paused: true,
+                overwrite: true,
+                onReverseComplete: () => gsap.to(selector, { boxShadow: "0 8px 20px var(--shadow-color)", duration: 0.3 })
+            }).revert();
+        };
+
+        // 4.3. web3Utils.js content
+        const CERT_VERIFIER_CONTRACT_ADDRESS = '0xE7C1F17Cc6aC5CEB7f763DcE84310D2c26bDF927';
+        // IMPORTANT: Replace this ABI with the FULL ABI from your compiled CertificateVerifier.json file
+        const CERT_VERIFIER_CONTRACT_ABI = [
+            // Minimal ABI for functions used in frontend
+            "event CertificateIssued(string indexed certificateHash, uint256 indexed studentId, address indexed issuer, uint256 issueTimestamp, string ipfsHash)",
+            "function issueCertificate(uint256 _studentId, string calldata _ipfsHash, string calldata _certificateHash) external",
+            "function verifyCertificate(string calldata _certificateHash) external view returns (bool, uint256, string memory, address, uint256)",
+            "function owner() public view returns (address)",
+        ];
+
+        const connectWallet = async () => {
+            if (window.ethereum) {
+                try {
+                    await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    const provider = new ethers.BrowserProvider(window.ethereum);
+                    const signer = await provider.getSigner();
+                    const address = await signer.getAddress();
+                    const network = await provider.getNetwork();
+                    return { provider, signer, address, chainId: network.chainId };
+                } catch (error) {
+                    console.error("Error connecting wallet:", error);
+                    throw new Error("Failed to connect wallet. Please ensure MetaMask is installed and unlocked.");
+                }
+            } else {
+                throw new Error("MetaMask is not installed. Please install it to use this feature.");
+            }
+        };
+
+        const getCertificateVerifierContract = (signerOrProvider) => {
+            return new ethers.Contract(
+                CERT_VERIFIER_CONTRACT_ADDRESS,
+                CERT_VERIFIER_CONTRACT_ABI,
+                signerOrProvider
+            );
+        };
+
+        const generateCertificateHash = (studentId, courseName, issueDate) => {
+            const rawString = `${studentId}-${courseName}-${issueDate}-${Math.random().toString(36).substring(2, 15)}`;
+            return ethers.utils.keccak256(ethers.utils.toUtf8Bytes(rawString));
+        };
+
+        const fetchIpfsMetadata = async (ipfsHash) => {
+            try {
+                const response = await fetch(`https://ipfs.io/ipfs/${ipfsHash}`);
+                if (!response.ok) {
+                    if (response.status === 404) {
+                        throw new Error(`IPFS metadata not found for hash: ${ipfsHash}. It might not be pinned or is incorrect.`);
+                    }
+                    throw new Error(`HTTP error! status: ${response.status} - ${response.statusText}`);
+                }
+                return await response.json();
+            } catch (error) {
+                console.error("Error fetching IPFS metadata:", error);
+                if (error.message.includes('Failed to fetch')) {
+                    throw new Error("Could not connect to IPFS gateway. Please check your internet connection.");
+                }
+                throw new Error(`Failed to retrieve certificate metadata from IPFS: ${error.message}`);
+            }
+        };
+
+        // 4.4. Chatbot.js component
+        const Chatbot = ({ isOpen, setIsOpen }) => {
+            const [messages, setMessages] = React.useState([]);
+            const [input, setInput] = React.useState('');
+            const messagesEndRef = React.useRef(null);
+            const chatbotRef = React.useRef(null);
+
+            const [bookingStep, setBookingStep] = React.useState('initial');
+            const [bookingData, setBookingData] = React.useState({});
+
+            const addMessage = (text, sender = 'bot') => {
+                setMessages((prevMessages) => [...prevMessages, { text, sender, id: Date.now() + Math.random() }]);
+            };
+
+            React.useEffect(() => {
+                if (messagesEndRef.current) {
+                    messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+                }
+                if (messages.length > 0) {
+                    const lastMessageElement = document.querySelector(`.chatbot-message:last-child`);
+                    if (lastMessageElement) {
+                        gsap.from(lastMessageElement, { opacity: 0, y: 10, duration: 0.3, ease: 'power2.out' });
+                    }
+                }
+            }, [messages]);
+
+            React.useEffect(() => {
+                if (isOpen) {
+                    gsap.to(chatbotRef.current, { scale: 1, y: 0, opacity: 1, duration: 0.5, ease: 'back.out(1.7)' });
+                } else {
+                    gsap.to(chatbotRef.current, { scale: 0.8, y: '100%', opacity: 0, duration: 0.5, ease: 'power2.in' });
+                }
+            }, [isOpen]);
+
+            React.useEffect(() => {
+                if (messages.length === 0 && isOpen) {
+                    addMessage("Hello! I'm your VLCP AI Assistant. How can I assist you today?");
+                } else if (isOpen && bookingStep === 'initial') {
+                    const lastUserMessage = messages.length > 0 && messages[messages.length - 1].sender === 'user' ? messages[messages.length - 1].text.toLowerCase() : '';
+                    if (lastUserMessage.includes('register') || lastUserMessage.includes('webinar') || lastUserMessage.includes('event')) {
+                        setBookingStep('askName');
+                        addMessage("Excellent! Let's get you registered for a webinar or event. First, what's your full name?");
+                    }
+                }
+            }, [isOpen, messages, bookingStep]);
+
+            const handleSendMessage = async () => {
+                if (input.trim() === '') return;
+
+                addMessage(input, 'user');
+                const userMessage = input.trim().toLowerCase();
+                setInput('');
+
+                let botResponse = '';
+
+                if (bookingStep === 'initial') {
+                    if (userMessage.includes('hello') || userMessage.includes('hi')) {
+                        botResponse = "Welcome to VLCP! How can I help you learn and connect today? Ask me about our courses, community, or how to register for an event.";
+                    } else if (userMessage.includes('courses') || userMessage.includes('learn') || userMessage.includes('resources')) {
+                        botResponse = "VLCP offers a wide range of high-quality educational courses designed for learners of all levels. Check out our 'Courses & Resources' page!";
+                    } else if (userMessage.includes('community') || userMessage.includes('forum')) {
+                        botResponse = "Our platform fosters a strong, supportive community through discussion forums and interactive sessions. It's a great place to connect with fellow learners!";
+                    } else if (userMessage.includes('shariah') || userMessage.includes('islamic values') || userMessage.includes('halal')) {
+                        botResponse = "All our content is guided by a dedicated Shariah advisory board, ensuring continuous compliance with Islamic principles and fostering an ethical learning environment.";
+                    } else if (userMessage.includes('partner') || userMessage.includes('institution')) {
+                        botResponse = "We partner with recognized Islamic educational institutions to enhance the credibility and variety of our courses. We're always expanding our network!";
+                    } else if (userMessage.includes('register') || userMessage.includes('webinar') || userMessage.includes('event') || userMessage.includes('sign up')) {
+                        setBookingStep('askName');
+                        botResponse = "Great! Let's get you registered for a webinar or event. What's your full name?";
+                    } else if (userMessage.includes('certificate') || userMessage.includes('verify')) {
+                        botResponse = "You can verify student certificates on our 'Verify Cert' page. We use blockchain for secure authentication!";
+                    } else {
+                        botResponse = "I'm here to help you navigate VLCP! Ask me about our courses, community, or how to register for an event.";
+                    }
+                } else if (bookingStep === 'askName') {
+                    setBookingData(prev => ({ ...prev, name: input.trim() }));
+                    setBookingStep('askEmail');
+                    botResponse = `Thank you, ${input.trim()}! What's your email address for the registration?`;
+                } else if (bookingStep === 'askEmail') {
+                    if (!/\S+@\S+\.\S+/.test(input.trim())) {
+                        botResponse = "That doesn't look like a valid email. Please enter a correct email address.";
+                    } else {
+                        setBookingData(prev => ({ ...prev, email: input.trim() }));
+                        setBookingStep('askEvent');
+                        botResponse = "Got it. Which webinar or event are you interested in registering for?";
+                    }
+                } else if (bookingStep === 'askEvent') {
+                    setBookingData(prev => ({ ...prev, event: input.trim() }));
+                    setBookingStep('confirm');
+                    botResponse = `Alright, ${bookingData.name}! Here are your registration details:\n\n` +
+                                          `Email: ${bookingData.email}\n` +
+                                          `Event: ${input.trim()}\n\n` +
+                                          `Does everything look correct? (Yes/No)`;
+                } else if (bookingStep === 'confirm') {
+                    if (userMessage === 'yes') {
+                        console.log("Simulating webinar registration:", bookingData);
+                        botResponse = "Your registration is confirmed! We've sent a confirmation to your email. We look forward to seeing you there!";
+                        setBookingStep('booked');
+                    } else {
+                        botResponse = "No worries! Let's restart the registration process. What's your full name again?";
+                        setBookingStep('askName');
+                        setBookingData({});
+                    }
+                } else if (bookingStep === 'booked') {
+                    botResponse = "Your registration is already confirmed! Is there anything else I can help you with regarding VLCP?";
+                }
+
+                if (botResponse) {
+                    addMessage(botResponse);
+                }
+            };
+
+            return React.createElement('div', { className: `chatbot-container ${isOpen ? 'open' : ''}`, ref: chatbotRef },
+                React.createElement('div', { className: 'chatbot-header' },
+                    'VLCP AI Assistant',
+                    React.createElement('button', { onClick: () => setIsOpen(false) }, '✕')
+                ),
+                React.createElement('div', { className: 'chatbot-messages' },
+                    messages.map((msg) =>
+                        React.createElement('div', { key: msg.id, className: `chatbot-message ${msg.sender}` }, msg.text)
+                    ),
+                    React.createElement('div', { ref: messagesEndRef })
+                ),
+                React.createElement('div', { className: 'chatbot-input-area' },
+                    React.createElement('input', {
+                        type: 'text',
+                        placeholder: 'Type your message...',
+                        value: input,
+                        onChange: (e) => setInput(e.target.value),
+                        onKeyPress: (e) => { if (e.key === 'Enter') handleSendMessage(); }
+                    }),
+                    React.createElement('button', { onClick: handleSendMessage }, 'Send')
+                )
+            );
+        };
+
+        // 4.5. Page Components
+        const HomePage = ({ currentPage }) => {
+            const dropZoneRef = React.useRef(null);
+            const [isDragging, setIsDragging] = React.useState(false);
+            const { theme } = useTheme();
+
+            const handleDragEnter = React.useCallback((e) => {
+                e.preventDefault(); e.stopPropagation();
+                setIsDragging(true);
+                gsap.to(dropZoneRef.current, { scale: 1.05, borderWidth: 4, borderColor: 'var(--primary-color)', duration: 0.3, ease: 'power2.out' });
+            }, []);
+
+            const handleDragLeave = React.useCallback((e) => {
+                e.preventDefault(); e.stopPropagation();
+                setIsDragging(false);
+                gsap.to(dropZoneRef.current, { scale: 1, borderWidth: 2, borderColor: 'var(--border-color)', duration: 0.3, ease: 'power2.out' });
+            }, []);
+
+            const handleDragOver = React.useCallback((e) => { e.preventDefault(); e.stopPropagation(); }, []);
+
+            const handleDrop = React.useCallback((e) => {
+                e.preventDefault(); e.stopPropagation();
+                setIsDragging(false);
+                gsap.to(dropZoneRef.current, { scale: 1, borderWidth: 2, borderColor: 'var(--border-color)', duration: 0.3, ease: 'power2.out' });
+
+                const droppedFiles = Array.from(e.dataTransfer.files);
+                if (droppedFiles.length > 0) {
+                    const style = getComputedStyle(document.body);
+                    const primaryColor = style.getPropertyValue('--primary-color').trim();
+                    const accentGlow = style.getPropertyValue('--accent-glow').trim();
+                    const cardBackground = style.getPropertyValue('--card-background').trim();
+                    const borderColor = style.getPropertyValue('--border-color').trim();
+
+                    droppedFiles.forEach((file) => {
+                        runDragAndDropAnimation(dropZoneRef, e, primaryColor, accentGlow, cardBackground, borderColor);
+                    });
+                }
+            }, []);
+
+            React.useEffect(() => {
+                if (currentPage === 'home') {
+                    animateHeroSection('.hero-section', '.hero-section h2', '.hero-section p', '.drop-zone');
+                }
+            }, [currentPage]);
+
+            return React.createElement('div', { className: 'home-page-container' },
+                React.createElement('section', { className: 'hero-section card-3d' },
+                    React.createElement('h2', null, 'Your Gateway to Knowledge & Community!'),
+                    React.createElement('p', null, 'Welcome to the Virtual Learning & Community Platform (VLCP). We are dedicated to providing ',
+                        React.createElement('strong', null, 'high-quality educational resources'), ' and fostering a ',
+                        React.createElement('strong', null, 'strong, supportive community'), '. Our diverse courses, interactive webinars, and engaging forums cater to learners of all levels, all while upholding ',
+                        React.createElement('strong', null, 'Islamic values'), '.'
+                    ),
+                    React.createElement('p', null,
+                        React.createElement('strong', null, '📚 Diverse Courses:'), ' Explore foundational Islamic sciences, personal development, and contemporary issues.'),
+                    React.createElement('p', null,
+                        React.createElement('strong', null, '🤝 Global Community:'), ' Connect and grow with fellow learners worldwide.'),
+                    React.createElement('p', null,
+                        React.createElement('strong', null, '✨ Secure Certificates:'), ' Verify your achievements on the blockchain with our integrated DApp.'),
+                    React.createElement('p', null, 'Start your learning journey or chat with our AI assistant for guidance!'),
+                    React.createElement('div', {
+                        ref: dropZoneRef,
+                        className: `drop-zone ${isDragging ? 'dragging' : ''}`,
+                        onDragEnter: handleDragEnter,
+                        onDragLeave: handleDragLeave,
+                        onDragOver: handleDragOver,
+                        onDrop: handleDrop
+                    },
+                    isDragging ? 'Release files here for review!' : 'Drag & Drop Your Learning Materials (Simulated)',
+                    React.createElement('div', { className: 'file-icon-simulated' }, '🎓')
+                    )
+                )
+            );
+        };
+
+        const CoursesPage = ({ currentPage }) => {
+            React.useEffect(() => {
+                if (currentPage === 'courses') {
+                    animatePageSectionEntry('.courses-section');
+                    animateListItemsEntry('.courses-list li', 0.5);
+                }
+            }, [currentPage]);
+            return React.createElement('section', { className: 'page-section card-3d courses-section' },
+                React.createElement('h2', null, 'Our Comprehensive Courses & Resources'),
+                React.createElement('p', null, 'VLCP offers a diverse range of high-quality educational content designed to enrich your knowledge and skills, all grounded in authentic Islamic teachings and contemporary relevance.'),
+                React.createElement('ul', { className: 'courses-list' },
+                    React.createElement('li', null, React.createElement('strong', null, 'Foundational Islamic Studies'), ' – In-depth modules on Quranic sciences, Hadith, Fiqh, and Aqeedah (Islamic Creed).'),
+                    React.createElement('li', null, React.createElement('strong', null, 'Personal & Professional Development'), ' – Courses integrating Islamic ethics with modern skills for holistic growth.'),
+                    React.createElement('li', null, React.createElement('strong', null, 'Arabic Language & Quranic Recitation'), ' – Interactive lessons for all levels, from beginners to advanced Tajweed.'),
+                    React.createElement('li', null, React.createElement('strong', null, 'Contemporary Issues & Fiqh'), ' – Exploring modern challenges and their rulings through the lens of Shariah principles.'),
+                    React.createElement('li', null, React.createElement('strong', null, 'Family & Community Building'), ' – Resources for fostering strong, compassionate family ties and vibrant Muslim communities.'),
+                    React.createElement('li', null, React.createElement('strong', null, 'Tech & Innovation (Islamic Perspective)'), ' – Exploring the intersection of technology and Islamic values, including blockchain applications.')
+                ),
+                React.createElement('p', null, 'Our curriculum is continuously reviewed and guided by our dedicated ', React.createElement('strong', null, 'Shariah Advisory Board'), ' to ensure authenticity, ethical compliance, and relevance for today\'s learner.')
+            );
+        };
+
+        const WebinarsPage = ({ currentPage }) => {
+            React.useEffect(() => {
+                if (currentPage === 'webinars') {
+                    animatePageSectionEntry('.webinar-section');
+                }
+            }, [currentPage]);
+            return React.createElement('section', { className: 'page-section card-3d webinar-section' },
+                React.createElement('h2', null, 'Join Our Engaging Webinars & Special Events'),
+                React.createElement('div', { className: 'webinar-info' },
+                    React.createElement('p', null, 'Engage with leading scholars, experts, and community leaders in live, interactive sessions. Our webinars cover a diverse range of topics from foundational Islamic sciences to contemporary issues facing the global Muslim community.'),
+                    React.createElement('ul', null,
+                        React.createElement('li', null, '✅ ', React.createElement('strong', null, 'Live Q&A:'), ' Direct interaction with speakers.'),
+                        React.createElement('li', null, '🗓️ ', React.createElement('strong', null, 'Flexible Access:'), ' Access recordings for a limited time after the live event.'),
+                        React.createElement('li', null, '🔒 ', React.createElement('strong', null, 'Seamless Registration:'), ' Secure and easy sign-up process.'),
+                        React.createElement('li', null, '🧠 ', React.createElement('strong', null, 'Curated Content:'), ' Topics aligned with Shariah principles and relevant community needs.')
+                    ),
+                    React.createElement('p', null, 'To register for an upcoming webinar or event, simply say "', React.createElement('strong', null, 'I want to register for a webinar'), '" to our AI Assistant, and it will guide you through the process!'),
+                    React.createElement('p', null, 'Stay informed about our upcoming schedule by subscribing to our newsletter and checking this page regularly. We look forward to seeing you there, insha\'Allah.')
+                )
+            );
+        };
+
+        const AboutUsPage = ({ currentPage }) => {
+            React.useEffect(() => {
+                if (currentPage === 'about-us') {
+                    animatePageSectionEntry('.about-section');
+                    animateListItemsEntry('.about-content p, .about-content li', 0.5);
+                }
+            }, [currentPage]);
+            return React.createElement('section', { className: 'page-section card-3d about-section' },
+                React.createElement('h2', null, 'About VLCP: Virtual Learning & Community Platform'),
+                React.createElement('div', { className: 'about-content' },
+                    React.createElement('p', null, 'VLCP is more than just an online platform; it’s a global initiative dedicated to empowering individuals through accessible, high-quality, and ethically guided education. We believe in harnessing the power of technology to disseminate beneficial knowledge and foster a thriving, supportive community.'),
+                    React.createElement('p', null, 'Our mission is rooted in the timeless principles of Islamic values, ensuring a learning environment that is not only intellectually stimulating but also spiritually enriching and safe for everyone.'),
+                    React.createElement('ul', null,
+                        React.createElement('li', null, React.createElement('strong', null, 'Strategic Partnerships:'), ' We forge alliances with recognized Islamic educational institutions and experts globally to enhance the credibility and diversity of our course offerings.'),
+                        React.createElement('li', null, React.createElement('strong', null, 'Shariah Advisory & Compliance:'), ' A dedicated Shariah advisory board continuously monitors and guides all aspects of the platform – from content development to community interactions – ensuring unwavering adherence to Islamic principles.'),
+                        React.createElement('li', null, React.createElement('strong', null, 'Community-Centric Approach:'), ' We prioritize building a vibrant and inclusive community where learners can connect, collaborate, and support each other\'s educational journeys.'),
+                        React.createElement('li', null, React.createElement('strong', null, 'Innovation & Accessibility:'), ' We integrate cutting-edge technology, including blockchain for secure certificate verification, to make learning engaging, transparent, and accessible to a global audience.'),
+                        React.createElement('li', null, React.createElement('strong', null, 'Holistic Growth:'), ' Our programs are designed to facilitate not just academic achievement, but also personal, spiritual, and ethical development.')
+                    ),
+                    React.createElement('p', null, 'Join the VLCP family and embark on a journey of knowledge, connection, and purpose. Together, we can build a brighter future, insha\'Allah.')
+                )
+            );
+        };
+
+        const CertificateIssuer = ({ currentPage }) => {
+            const [walletAddress, setWalletAddress] = React.useState(null);
+            const [contractOwner, setContractOwner] = React.useState(null);
+            const [status, setStatus] = React.useState('');
+            const [isLoading, setIsLoading] = React.useState(false);
+            const [formData, setFormData] = React.useState({
+                studentId: '',
+                studentName: '',
+                courseName: '',
+                issueDate: new Date().toISOString().split('T')[0],
+                grade: '',
+                ipfsHashPlaceholder: '',
+                certificateHash: ''
+            });
+
+            React.useEffect(() => {
+                if (currentPage === 'certificate-issuer') {
+                    animatePageSectionEntry('.issuer-container');
+                }
+            }, [currentPage]);
+
+            const handleConnectWallet = async () => {
+                try {
+                    setIsLoading(true);
+                    setStatus('Connecting wallet...');
+                    const { address, signer } = await connectWallet();
+                    setWalletAddress(address);
+
+                    const contract = getCertificateVerifierContract(signer);
+                    const owner = await contract.owner();
+                    setContractOwner(owner);
+
+                    if (address.toLowerCase() !== owner.toLowerCase()) {
+                        setStatus('Wallet connected, but you are not the contract owner. You cannot issue certificates.');
+                    } else {
+                        setStatus('Wallet connected. You are the contract owner.');
+                    }
+                } catch (error) {
+                    setStatus(`Error: ${error.message}`);
+                    setWalletAddress(null);
+                    setContractOwner(null);
+                } finally {
+                    setIsLoading(false);
+                }
+            };
+
+            const handleChange = (e) => {
+                const { name, value } = e.target;
+                setFormData(prev => ({ ...prev, [name]: value }));
+            };
+
+            const handleIssueCertificate = async (e) => {
+                e.preventDefault();
+                if (!walletAddress) {
+                    setStatus('Please connect your wallet first.');
+                    return;
+                }
+                if (walletAddress.toLowerCase() !== contractOwner.toLowerCase()) {
+                    setStatus('Only the contract owner can issue certificates.');
+                    return;
+                }
+                if (!formData.studentId || !formData.studentName || !formData.courseName || !formData.issueDate || !formData.grade) {
+                    setStatus('Please fill in all certificate details.');
+                    return;
+                }
+
+                setIsLoading(true);
+                setStatus('Preparing certificate metadata for IPFS...');
+
+                try {
+                    const ipfsMetadata = {
+                        studentId: formData.studentId,
+                        studentName: formData.studentName,
+                        courseName: formData.courseName,
+                        issueDate: formData.issueDate,
+                        grade: formData.grade,
+                        platform: "VLCP - Virtual Learning & Community Platform",
+                    };
+                    const ipfsHash = `Qm${generateCertificateHash(formData.studentId, formData.courseName, formData.issueDate).substring(2)}`;
+                    setFormData(prev => ({ ...prev, ipfsHashPlaceholder: ipfsHash }));
+
+                    const certHash = generateCertificateHash(formData.studentId, formData.courseName, formData.issueDate);
+                    setFormData(prev => ({ ...prev, certificateHash: certHash }));
+
+                    setStatus(`IPFS metadata prepared. Issuing certificate on-chain with hash: ${certHash}...`);
+
+                    const { signer } = await connectWallet();
+                    const contract = getCertificateVerifierContract(signer);
+
+                    const tx = await contract.issueCertificate(
+                        formData.studentId,
+                        ipfsHash,
+                        certHash
+                    );
+                    setStatus('Transaction sent, waiting for confirmation...');
+                    await tx.wait();
+
+                    setStatus(`Certificate issued successfully! Tx Hash: ${tx.hash}. Certificate Hash: ${certHash}`);
+                    alert(`Certificate issued!\nCertificate Hash: ${certHash}\nIPFS Hash (Simulated): ${ipfsHash}`);
+                    setFormData({ studentId: '', studentName: '', courseName: '', issueDate: new Date().toISOString().split('T')[0], grade: '', ipfsHashPlaceholder: '', certificateHash: '' });
+                } catch (error) {
+                    console.error("Error issuing certificate:", error);
+                    setStatus(`Error issuing certificate: ${error.message}`);
+                } finally {
+                    setIsLoading(false);
+                }
+            };
+
+            return React.createElement('section', { className: 'page-section card-3d issuer-container' },
+                React.createElement('h2', null, 'Issue New Course Certificate (Admin Panel)'),
+                React.createElement('p', null, 'This panel allows authorized VLCP personnel to issue new student course certificates on the blockchain, linking them to verifiable IPFS metadata.'),
+
+                React.createElement('div', { className: 'form-group' },
+                    React.createElement('button', { onClick: handleConnectWallet, disabled: isLoading || walletAddress },
+                        isLoading ? 'Connecting...' : (walletAddress ? `Wallet Connected: ${walletAddress.substring(0, 6)}...${walletAddress.slice(-4)}` : 'Connect Wallet (MetaMask)')
+                    ),
+                    walletAddress && contractOwner && React.createElement('p', null, `Contract Owner: ${contractOwner.substring(0, 6)}...${contractOwner.slice(-4)}`),
+                    walletAddress && contractOwner && walletAddress.toLowerCase() !== contractOwner.toLowerCase() &&
+                        React.createElement('p', { style: { color: 'red' } }, 'You are not the contract owner. You cannot issue certificates.')
+                ),
+
+                walletAddress && contractOwner && walletAddress.toLowerCase() === contractOwner.toLowerCase() && (
+                    React.createElement('form', { onSubmit: handleIssueCertificate, className: 'certificate-form' },
+                        React.createElement('div', { className: 'form-group' },
+                            React.createElement('label', { htmlFor: 'studentId' }, 'Student ID (from VLCP DB):'),
+                            React.createElement('input', {
+                                type: 'number',
+                                id: 'studentId',
+                                name: 'studentId',
+                                value: formData.studentId,
+                                onChange: handleChange,
+                                required: true,
+                                disabled: isLoading
+                            })
+                        ),
+                        React.createElement('div', { className: 'form-group' },
+                            React.createElement('label', { htmlFor: 'studentName' }, 'Student Full Name:'),
+                            React.createElement('input', {
+                                type: 'text',
+                                id: 'studentName',
+                                name: 'studentName',
+                                value: formData.studentName,
+                                onChange: handleChange,
+                                required: true,
+                                disabled: isLoading
+                            })
+                        ),
+                        React.createElement('div', { className: 'form-group' },
+                            React.createElement('label', { htmlFor: 'courseName' }, 'Course Name:'),
+                            React.createElement('input', {
+                                type: 'text',
+                                id: 'courseName',
+                                name: 'courseName',
+                                value: formData.courseName,
+                                onChange: handleChange,
+                                required: true,
+                                disabled: isLoading
+                            })
+                        ),
+                        React.createElement('div', { className: 'form-group' },
+                            React.createElement('label', { htmlFor: 'grade' }, 'Grade/Achievement:'),
+                            React.createElement('input', {
+                                type: 'text',
+                                id: 'grade',
+                                name: 'grade',
+                                value: formData.grade,
+                                onChange: handleChange,
+                                required: true,
+                                disabled: isLoading
+                            })
+                        ),
+                        React.createElement('div', { className: 'form-group' },
+                            React.createElement('label', { htmlFor: 'issueDate' }, 'Issue Date:'),
+                            React.createElement('input', {
+                                type: 'date',
+                                id: 'issueDate',
+                                name: 'issueDate',
+                                value: formData.issueDate,
+                                onChange: handleChange,
+                                required: true,
+                                disabled: isLoading
+                            })
+                        ),
+                        React.createElement('button', { type: 'submit', disabled: isLoading },
+                            isLoading ? 'Issuing Certificate...' : 'Issue Certificate'
+                        )
+                    )
+                ),
+                status && React.createElement('p', { style: { marginTop: '1rem', color: status.includes('Error') ? 'red' : 'green' } }, status)
+            );
+        };
+
+        const CertificateVerifierPage = ({ currentPage }) => {
+            const [certificateHash, setCertificateHash] = React.useState('');
+            const [verificationResult, setVerificationResult] = React.useState(null);
+            const [status, setStatus] = React.useState('');
+            const [isLoading, setIsLoading] = React.useState(false);
+
+            React.useEffect(() => {
+                if (currentPage === 'certificate-verifier') {
+                    animatePageSectionEntry('.verifier-container');
+                }
+            }, [currentPage]);
+
+            const handleVerify = async (e) => {
+                e.preventDefault();
+                if (!certificateHash) {
+                    setStatus('Please enter a certificate hash.');
+                    return;
+                }
+
+                setIsLoading(true);
+                setStatus('Verifying certificate on blockchain...');
+                setVerificationResult(null);
+
+                try {
+                    const provider = window.ethereum ? new ethers.BrowserProvider(window.ethereum) : new ethers.JsonRpcProvider('https://sepolia.infura.io/v3/YOUR_INFURA_PROJECT_ID');
+                    if (!window.ethereum) {
+                        console.warn("MetaMask not detected. Using a public RPC provider. Ensure it's the correct network.");
+                    }
+
+                    const contract = getCertificateVerifierContract(provider);
+
+                    const [exists, studentId, ipfsHash, issuer, issueTimestamp] = await contract.verifyCertificate(certificateHash);
+
+                    if (exists) {
+                        setStatus('Certificate found on blockchain. Attempting to fetch metadata from IPFS...');
+                        let ipfsMetadata = null;
+                        try {
+                            ipfsMetadata = await fetchIpfsMetadata(ipfsHash);
+                        } catch (ipfsError) {
+                            console.error("Failed to fetch IPFS metadata:", ipfsError);
+                            setStatus(`Certificate found on blockchain, but failed to fetch IPFS metadata: ${ipfsError.message}`);
+                        }
+
+                        setVerificationResult({
+                            exists: true,
+                            studentId: studentId.toString(),
+                            ipfsHash,
+                            issuer,
+                            issueTimestamp: new Date(Number(issueTimestamp) * 1000).toLocaleString(),
+                            metadata: ipfsMetadata
+                        });
+                        if (ipfsMetadata) {
+                            setStatus('Certificate verified successfully, including IPFS metadata!');
+                        } else {
+                            setStatus('Certificate verified on blockchain, but IPFS metadata could not be retrieved.');
+                        }
+
+                    } else {
+                        setVerificationResult({ exists: false });
+                        setStatus('Certificate not found on blockchain. Please double-check the hash.');
+                    }
+                } catch (error) {
+                    console.error("Error verifying certificate:", error);
+                    setStatus(`Error verifying certificate: ${error.message}`);
+                    setVerificationResult(null);
+                } finally {
+                    setIsLoading(false);
+                }
+            };
+
+            return React.createElement('section', { className: 'page-section card-3d verifier-container' },
+                React.createElement('h2', null, 'Verify VLCP Course Certificate'),
+                React.createElement('p', null, 'Enter a unique certificate hash to verify its authenticity and detailed information on the blockchain. This ensures transparency and immutability of student achievements.'),
+
+                React.createElement('form', { onSubmit: handleVerify, className: 'certificate-verification-form' },
+                    React.createElement('div', { className: 'form-group' },
+                        React.createElement('label', { htmlFor: 'certHash' }, 'Certificate Hash:'),
+                        React.createElement('input', {
+                            type: 'text',
+                            id: 'certHash',
+                            name: 'certHash',
+                            value: certificateHash,
+                            onChange: (e) => setCertificateHash(e.target.value),
+                            placeholder: 'e.g., 0xabcdef123456...',
+                            required: true,
+                            disabled: isLoading
+                        })
+                    ),
+                    React.createElement('button', { type: 'submit', disabled: isLoading },
+                        isLoading ? 'Verifying...' : 'Verify Certificate'
+                    )
+                )
+            );
+        };
+
+        // 4.6. Main App Component
+        const App = () => {
+            const { theme, toggleTheme } = useTheme();
+            const [currentPage, setCurrentPage] = React.useState('home');
+            const [isChatbotOpen, setIsChatbotOpen] = React.useState(false);
+            const mainContentRef = React.useRef(null);
+
+            const meshRef = React.useRef(null);
+            React.useEffect(() => {
+                gsap.to(meshRef.current, {
+                    backgroundPositionX: '+=100%',
+                    backgroundPositionY: '+=100%',
+                    duration: 60,
+                    repeat: -1,
+                    ease: 'none'
+                });
+            }, []);
+
+            React.useEffect(() => {
+                const createParticle = () => {
+                    const particle = document.createElement('div');
+                    particle.className = 'network-particle';
+                    document.body.appendChild(particle);
+
+                    const size = gsap.utils.random(5, 15);
+                    const startX = gsap.utils.random(0, window.innerWidth);
+                    const startY = gsap.utils.random(0, window.innerHeight);
+                    const endX = gsap.utils.random(0, window.innerWidth);
+                    const endY = gsap.utils.random(0, window.innerHeight);
+                    const duration = gsap.utils.random(10, 20);
+
+                    gsap.set(particle, {
+                        x: startX,
+                        y: startY,
+                        width: size,
+                        height: size,
+                        opacity: 0
+                    });
+
+                    gsap.to(particle, {
+                        opacity: 0.5,
+                        duration: 1,
+                        ease: 'power1.out'
+                    });
+
+                    gsap.to(particle, {
+                        x: endX,
+                        y: endY,
+                        duration: duration,
+                        ease: 'none',
+                        repeat: -1,
+                        yoyo: true,
+                        onComplete: () => particle.remove()
+                    });
+
+                    gsap.to(particle, {
+                        opacity: 0,
+                        delay: duration - 1,
+                        duration: 1,
+                        ease: 'power1.in'
+                    });
+                };
+
+                const intervalId = setInterval(createParticle, 500);
+                return () => clearInterval(intervalId);
+            }, []);
+
+            const handlePageChange = (newPage) => {
+                if (mainContentRef.current) {
+                    gsap.to(mainContentRef.current, {
+                        opacity: 0,
+                        y: 50,
+                        scale: 0.95,
+                        duration: 0.4,
+                        ease: 'power2.in',
+                        onComplete: () => {
+                            setCurrentPage(newPage);
+                            gsap.fromTo(mainContentRef.current,
+                                { opacity: 0, y: -50, scale: 0.95 },
+                                { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'power2.out' }
+                            );
+                        }
+                    });
+                } else {
+                    setCurrentPage(newPage);
+                }
+            };
+
+            const renderPage = () => {
+                switch (currentPage) {
+                    case 'home':
+                        return React.createElement(HomePage, { currentPage });
+                    case 'courses':
+                        return React.createElement(CoursesPage, { currentPage });
+                    case 'webinars':
+                        return React.createElement(WebinarsPage, { currentPage });
+                    case 'about-us':
+                        return React.createElement(AboutUsPage, { currentPage });
+                    case 'issue-certificate':
+                        return React.createElement(CertificateIssuer, { currentPage: 'certificate-issuer' });
+                    case 'verify-certificate':
+                        return React.createElement(CertificateVerifierPage, { currentPage: 'certificate-verifier' });
+                    default:
+                        return React.createElement(HomePage, { currentPage });
+                }
+            };
+
+            return React.createElement('div', { className: 'app-container' },
+                React.createElement('div', { className: 'animated-background-mesh', ref: meshRef }),
+                React.createElement('header', { className: 'app-header' },
+                    React.createElement('img', {
+                        src: 'assets/vlcp_logo.png', // Path to your logo
+                        alt: 'VLCP Logo',
+                        className: 'logo',
+                        onClick: () => handlePageChange('home')
+                    }),
+                    React.createElement('nav', { className: 'main-nav' },
+                        React.createElement('button', { onClick: () => handlePageChange('home'), className: currentPage === 'home' ? 'active' : '' }, 'Home'),
+                        React.createElement('button', { onClick: () => handlePageChange('courses'), className: currentPage === 'courses' ? 'active' : '' }, 'Courses & Resources'),
+                        React.createElement('button', { onClick: () => handlePageChange('webinars'), className: currentPage === 'webinars' ? 'active' : '' }, 'Webinars & Events'),
+                        React.createElement('button', { onClick: () => handlePageChange('issue-certificate'), className: currentPage === 'issue-certificate' ? 'active' : '' }, 'Issue Cert'),
+                        React.createElement('button', { onClick: () => handlePageChange('verify-certificate'), className: currentPage === 'verify-certificate' ? 'active' : '' }, 'Verify Cert'),
+                        React.createElement('button', { onClick: () => handlePageChange('about-us'), className: currentPage === 'about-us' ? 'active' : '' }, 'About Us')
+                    ),
+                    React.createElement('button', { className: 'theme-toggle', onClick: toggleTheme },
+                        `Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`
+                    )
+                ),
+                React.createElement('main', { className: 'main-content', ref: mainContentRef },
+                    renderPage()
+                ),
+                React.createElement('footer', { className: 'app-footer' },
+                    React.createElement('p', null, '© 2024 VLCP. Virtual Learning & Community Platform. All rights reserved.')
+                ),
+                React.createElement(Chatbot, { isOpen: isChatbotOpen, setIsOpen: setIsChatbotOpen }),
+                React.createElement('button', { className: `chatbot-toggle-button ${isChatbotOpen ? 'hide' : ''}`, onClick: () => setIsChatbotOpen(true) }, '💬')
+            );
+        };
+
+        // 4.7. Root Render Call
+        const rootElement = document.getElementById('root');
+        ReactDOM.createRoot(rootElement).render(
+          <React.StrictMode>
+            <ThemeProvider>
+              <App />
+            </ThemeProvider>
+          </React.StrictMode>
+        );
+
+    </script>
+</body>
+</html>
+```
